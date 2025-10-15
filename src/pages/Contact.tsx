@@ -88,8 +88,8 @@ const Contact = () => {
                     <div>
                       <h3 className="font-semibold mb-1">Location</h3>
                       <p className="text-muted-foreground">
-                        123 Anna Salai<br />
-                        Chennai, Tamil Nadu 600002<br />
+                        LORDS COLLEGE <br />
+                        HYDERABAD, TELANGANA 600002<br />
                         India
                       </p>
                     </div>
