@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useCart } from "@/contexts/CartContext";
 import { useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 
 interface HeaderProps {
   onCartClick: () => void;
@@ -11,36 +12,59 @@ interface HeaderProps {
 export const Header = ({ onCartClick }: HeaderProps) => {
   const { items } = useCart();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const location = useLocation();
   
   const totalItems = items.reduce((sum, item) => sum + item.quantity, 0);
+  
+  const isActive = (path: string) => location.pathname === path;
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/80">
       <div className="container mx-auto px-4">
         <div className="flex h-16 items-center justify-between">
           {/* Logo */}
-          <div className="flex items-center gap-2">
+          <Link to="/" className="flex items-center gap-2">
             <div className="text-2xl font-bold">
               <span className="gradient-warm bg-clip-text text-transparent">
                 South Indian Delights
               </span>
             </div>
-          </div>
+          </Link>
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center gap-6">
-            <a href="#home" className="text-sm font-medium transition-colors hover:text-primary">
+            <Link 
+              to="/" 
+              className={`text-sm font-medium transition-colors hover:text-primary ${
+                isActive("/") ? "text-primary" : ""
+              }`}
+            >
               Home
-            </a>
-            <a href="#menu" className="text-sm font-medium transition-colors hover:text-primary">
-              Menu
-            </a>
-            <a href="#about" className="text-sm font-medium transition-colors hover:text-primary">
+            </Link>
+            <Link 
+              to="/about" 
+              className={`text-sm font-medium transition-colors hover:text-primary ${
+                isActive("/about") ? "text-primary" : ""
+              }`}
+            >
               About
-            </a>
-            <a href="#contact" className="text-sm font-medium transition-colors hover:text-primary">
+            </Link>
+            <Link 
+              to="/contact" 
+              className={`text-sm font-medium transition-colors hover:text-primary ${
+                isActive("/contact") ? "text-primary" : ""
+              }`}
+            >
               Contact
-            </a>
+            </Link>
+            <Link 
+              to="/login" 
+              className={`text-sm font-medium transition-colors hover:text-primary ${
+                isActive("/login") ? "text-primary" : ""
+              }`}
+            >
+              Login
+            </Link>
           </nav>
 
           {/* Cart Button */}
@@ -77,18 +101,42 @@ export const Header = ({ onCartClick }: HeaderProps) => {
         {mobileMenuOpen && (
           <nav className="md:hidden py-4 border-t">
             <div className="flex flex-col gap-4">
-              <a href="#home" className="text-sm font-medium transition-colors hover:text-primary">
+              <Link 
+                to="/" 
+                className={`text-sm font-medium transition-colors hover:text-primary ${
+                  isActive("/") ? "text-primary" : ""
+                }`}
+                onClick={() => setMobileMenuOpen(false)}
+              >
                 Home
-              </a>
-              <a href="#menu" className="text-sm font-medium transition-colors hover:text-primary">
-                Menu
-              </a>
-              <a href="#about" className="text-sm font-medium transition-colors hover:text-primary">
+              </Link>
+              <Link 
+                to="/about" 
+                className={`text-sm font-medium transition-colors hover:text-primary ${
+                  isActive("/about") ? "text-primary" : ""
+                }`}
+                onClick={() => setMobileMenuOpen(false)}
+              >
                 About
-              </a>
-              <a href="#contact" className="text-sm font-medium transition-colors hover:text-primary">
+              </Link>
+              <Link 
+                to="/contact" 
+                className={`text-sm font-medium transition-colors hover:text-primary ${
+                  isActive("/contact") ? "text-primary" : ""
+                }`}
+                onClick={() => setMobileMenuOpen(false)}
+              >
                 Contact
-              </a>
+              </Link>
+              <Link 
+                to="/login" 
+                className={`text-sm font-medium transition-colors hover:text-primary ${
+                  isActive("/login") ? "text-primary" : ""
+                }`}
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                Login
+              </Link>
             </div>
           </nav>
         )}
